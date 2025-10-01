@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>react</title>
+</head>
+<body>
+    <div id="app"></div>
+    <script src="https://unpkg.com/react@16/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@16/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+        class App extends React.Component {
+            constructor() {
+                super()
+                this.state = {
+                    num:0
+                    
+                }
+            }
+            render() {
+                return (
+                    <div>
+                        <h1>计数器</h1>
+                        <button onClick={this.jianyi.bind(this)}>-1</button>
+                        <h2>当前数值为{this.state.num}</h2>
+                        <button onClick={this.add.bind(this)}>+1</button>
+                    </div>
+                )
+            }
+            // 减法
+            // 这里的this指向的是App组件,this绑定的是undefined
+            jianyi() {
+                if(this.state.num <= 0) {
+                    alert('当前数值为0，不能再减了')
+                    return
+                }
+                this.setState ({
+                    num:this.state.num -1
+                })
+                
+            }
+            // 加法
+            add() {
+                this.setState ({
+                    num:this.state.num +1
+                })
+                
+            }
+        }
+        ReactDOM.render(<App />, document.getElementById('app'))
+    </script>
+    
+</body>
+</html>

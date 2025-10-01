@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>react</title>
+    <style>
+      table {
+        border: 2px solid #fff;
+        border-collapse: collapse;
+        padding: 10px;
+      }
+      th,
+      td {
+        text-align: center;
+        border: 2px solid #ddd;
+        padding: 15px;
+      }
+      thead {
+        background-color: #eee;
+        font-weight: 800;
+      }
+      .count {
+        margin: 0 10px;
+      }
+      tfoot {
+        margin-top: 10px;
+        font-size: 20px;
+        color: black;
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script
+      src="https://unpkg.com/react@16/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@16/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <script src="./format.js"></script>
+    <script type="text/babel">
+      class App extends React.Component {
+        constructor() {
+          super();
+          this.state = {
+            books: [
+              {
+                id: 1,
+                name: "《算法导论》",
+                date: "2006-9",
+                price: 85.0,
+                count: 1,
+              },
+              {
+                id: 2,
+                name: "《UNIX编程艺术》",
+                date: "2006-2",
+                price: 59.0,
+                count: 1,
+              },
+              {
+                id: 3,
+                name: "《编程珠玑》",
+                date: "2008-10",
+                price: 39.0,
+                count: 1,
+              },
+              {
+                id: 4,
+                name: "《代码大全》",
+                date: "2006-3",
+                price: 128.0,
+                count: 1,
+              },
+            ],
+          };
+        }
+        getTotalPrice = () => {
+          return this.state.books.reduce((total, book) => {
+            return total + book.count * book.price;
+          }, 0);
+        };
+        removeItem = (index) => {
+          this.setState ({
+            books: this.state.books.filter((item, idx) => index !== idx),
+          });
+        };
+        renderBooks(){
+            const totalPrice = this.getTotalPrice();
+          return (
+            <div>
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>书籍名称</th>
+                    <th>出版日期</th>
+                    <th>价格</th>
+                    <th>购买数量</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {this.state.books.map((item, index) => (
+                    <tr key={item.id}>
+                      <td>{index + 1}</td>
+                      <td>{item.name}</td>
+                      <td>{item.date}</td>
+                      <td>{formatPrice(item.price)}</td>
+                      <td>
+                        <button onClick={() => {this.changeBookNum(index , -1)}}>-</button>
+                        <span className="count">{item.count}</span>
+                        <button onClick={() => {this.changeBookNum(index , 1)}}>+</button>
+                      </td>
+                      <td>
+                        <button onClick={() => {this.removeItem(index)}}>移除</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h2>总价格：{formatPrice(totalPrice)}</h2>
+            </div>
+          );
+        }
+        renderEmpty(){
+          return <h2>购物车为空</h2>
+        }
+
+        render() {
+          return this.state.books.length ? this.renderBooks() : this.renderEmpty();
+
+        
+        }
+                changeBookNum = (index , count) => {
+          // 因为不能违背setState不能改变数据本身
+          let newArr = [...this.state.books];
+          newArr[index].count += count;
+          this.setState({
+            books:newArr
+          })
+
+       }
+      }
+      ReactDOM.render(<App />, document.getElementById("app"));
+      // state数据具有不可变性，filter不会修改原来的数组，而是返回应该数组
+    </script>
+  </body>
+</html>

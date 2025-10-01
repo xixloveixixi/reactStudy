@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>react</title>
+</head>
+<body>
+    <div id="app"></div>
+    <script src="https://unpkg.com/react@16/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@16/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+        class App extends React.Component {
+            constructor() {
+                super()
+                this.state = {
+                    foods:["火锅", "烧烤", "麻辣烫", "炸鸡", "披萨"],
+                    num:[1, 2, 3, 4, 5]
+                }
+            }
+            render() {
+                return (
+                    <div>
+                        <ul>
+                            <h2>数组展示</h2>
+                            {
+                                this.state.foods.map((item , index , arr) => {
+                                    return (
+                                        <li key={index}>
+                                            {item}
+                                        </li>
+                                    )
+                                })
+                            }
+                        </ul>
+                        <ul>
+                            <h2>数组筛选</h2>
+                            {
+                                this.state.num.filter((item , index , arr) => {
+                                    if( item % 2 === 0) {
+                                        return true
+                                    } else {
+                                        return false
+                                    }
+                                }).map((item , index , arr)=> {
+                                    return (
+                                        <li key={index}>
+                                            {item}
+                                        </li>
+                                    )
+                                })
+                            }
+                        </ul>
+                        <ul>
+                            <h2>数组截取</h2>
+                            {
+                                this.state.foods.slice(0,3).map((item , index , arr) => {
+                                    return (
+                                        <li>
+                                            {item}
+                                        </li>
+                                    )
+                                })
+                            }
+                        </ul>
+                    </div>
+                )
+            }
+        }
+        ReactDOM.render(<App />, document.getElementById('app'))
+    </script>
+    
+</body>
+        <!-- 列表渲染：使用map高阶函数 -->
+         <!-- filter:进行过滤 -->
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>Header</div>
+    <div id="app">
+    </div>
+    <div>Footer</div>
+    <!-- 导入资源 -->
+     <!-- crossorigin:远程的js脚本的错误打印出来 -->
+    <script src="https://unpkg.com/react@16/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@16/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    
+    <!-- 开始开发 -->
+     <script type="text/babel">
+        let message = 'hello world'
+        function btnClick(){
+           message = 'hello react'
+           console.log(message)
+           render()
+           
+        }
+        function render(){
+        ReactDOM.render(
+            // 只能有一个根标签
+            <div>
+                <h1>{message}</h1>
+                <button onClick={btnClick}>改变文本</button>
+            </div>,
+            document.getElementById('app')
+        )
+        }
+        render()
+     </script>
+     <!-- 改进1
+      讲hello world不写死
+      使用{} -->
+      <!-- 改进2：点击按钮-内容改变
+       监听点击：message改变了，但是渲染的没有改变
+       界面重新发生改变---重新渲染jsx -->
+    <!-- 真实开发react要进行封装 -->
+</body>
+</html>

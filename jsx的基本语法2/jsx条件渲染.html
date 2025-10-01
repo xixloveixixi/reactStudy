@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>react</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script
+      src="https://unpkg.com/react@16/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@16/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <!-- 条件判断语句
+        在JSX中可以使用三元运算符来进行条件渲染。
+        例如：{isLogin ? <h2>欢迎回来</h2> : <h2>请先登录</h2>}
+        也可以使用逻辑与运算符（&&）来简化条件渲染。
+        例如：{isLogin && <h3>你好啊，蒋乙菥</h3>}
+        v-show:渲染不渲染频率很高的时候，不操作dom
+        v-if：渲染不渲染频率很低的时候，操作dom
+        react是如何实现的呢？
+        v-show是通过设置元素的style属性来控制显示和隐藏，而v-if是通过条件判断来决定是否渲染该元素。
+     - -->
+    <script type="text/babel">
+      class App extends React.Component {
+        constructor() {
+          super();
+          this.state = {
+            isLogin: true, // 是否登录
+          };
+        }
+        render() {
+          const { isLogin } = this.state;
+          const welcomeMessage = isLogin ? "欢迎回家~" : "请先登录~";
+          return (
+            <div>
+              <button onClick={(e) => this.loginClick()}>
+                {isLogin ? "欢迎回家~" : "请先登录~"}
+              </button>
+              <h2>{welcomeMessage}</h2>
+              <h3>{isLogin && "你好啊，蒋乙菥"}</h3>
+              <h4 style={{ display: isLogin ? "block" : "none" }}>
+                欢迎公主回家
+              </h4>
+            </div>
+          );
+        }
+        loginClick = () => {
+          this.setState({
+            isLogin: !this.state.isLogin,
+          });
+        };
+      }
+      ReactDOM.render(<App />, document.getElementById("app"));
+    </script>
+  </body>
+</html>

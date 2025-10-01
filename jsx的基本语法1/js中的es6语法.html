@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js中的es6语法</title>
+</head>
+<body>
+    <script>
+        // 定义一个对象
+        class Person {
+            //构造函数
+            constructor(name , age){
+                this.name = name;
+                this.age = age;
+            }
+            // 定义一个方法
+            sayHello(){
+                console.log(`hello ${this.name}`);
+            }
+        }
+        // 创建一个对象
+        Person1 = new Person('张三' , 18);
+        // 调用对象的方法
+        Person1.sayHello();
+        // 继承：提高代码复用性
+        class Student extends Person{
+            // 构造函数
+            constructor(name , age , score){
+                // 调用父类的构造函数
+                super(name , age);
+                this.score = score;
+            }
+            // 重写父类的方法
+            sayHello(){
+                // 调用父类的方法
+                super.sayHello();
+                console.log(`我的分数是${this.score}`);
+            }
+        }
+        // 创建一个对象
+        Student1 = new Student('李四' , 20 , 100);
+        // 调用对象的方法
+        Student1.sayHello();
+    </script>
+    
+</body>
+</html>
